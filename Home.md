@@ -11,49 +11,49 @@ Python 3.8+
 Node.js (v16+ recommended)
 ## Git
 🔹 Backend Setup
-`cd backend`
-`pip install -r requirements.txt`
-`uvicorn main:app --reload`
+`cd backend`<br>
+`pip install -r requirements.txt`<br>
+`uvicorn main:app --reload`<br>
+
 🔹 Frontend Setup
-`cd frontend`
-`npm install`
-`npm run dev`
+`cd frontend`<br>
+`npm install`<br>
+`npm run dev`<br>
+
 ## 🚀 Features
-📊 Contributor lifecycle tracking (D0 → D1 → D2) 
-🔄 Conversion and retention metrics 
-📈 Interactive dashboard for visualization 
-⚡ Asynchronous data processing pipeline 
-🔗 Integration with GitHub REST API 
-🧠 Behavioral pattern analysis of contributors 
+📊 Contributor lifecycle tracking (D0 → D1 → D2) <br>
+🔄 Conversion and retention metrics <br>
+📈 Interactive dashboard for visualization <br>
+⚡ Asynchronous data processing pipeline <br>
+🔗 Integration with GitHub REST API <br>
+🧠 Behavioral pattern analysis of contributors <br>
 
 ## 🧩 System Architecture
 
 The system follows an asynchronous pipeline architecture:
 
-The backend built with FastAPI receives analysis requests.
-It fetches contributor data from the GitHub REST API.
-Pandas processes and structures contributor timelines.
-Lifecycle transitions (D0 → D1 → D2) are computed.
-Metrics are returned as JSON.
-The React frontend visualizes the results.
+The backend built with FastAPI receives analysis requests.<br>
+It fetches contributor data from the GitHub REST API.<br>
+Pandas processes and structures contributor timelines.<br>
+Lifecycle transitions (D0 → D1 → D2) are computed.<br>
+Metrics are returned as JSON.<br>
+The React frontend visualizes the results.<br>
 
 ## 🔄 Workflow
-User submits a repository for analysis
-Backend asynchronously collects contributor data
-Data is cleaned and structured using Pandas
-Contributors are categorized into lifecycle stages
-Conversion metrics are calculated
-Frontend displays insights via charts
+User submits a repository for analysis<br>
+Backend asynchronously collects contributor data<br>
+Data is cleaned and structured using Pandas<br>
+Contributors are categorized into lifecycle stages<br>
+Conversion metrics are calculated<br>
+Frontend displays insights via charts<br>
 ## 📊 Conversion Stages
 
 Contributors are categorized based on activity:
 
-D0 (New Contributors)
-First 20 contributions
-D1 (Active Contributors)
-More than 20 contributions
-D2 (Core Contributors)
-More than a defined threshold of contributions
+D0 (New Contributors): First 20 contributions <br>
+D1 (Active Contributors): More than 20 contributions <br>
+D2 (Core Contributors): More than a defined threshold of contributions <br>
+
 ## 📈 Metrics
 Conversion Rate
 Conversion Rate= D2 Contributors / D1+D2+D0 Contributors ×100
@@ -61,19 +61,22 @@ Conversion Rate= D2 Contributors / D1+D2+D0 Contributors ×100
 This metric reflects how many first-time contributors continue contributing beyond initial engagement.
 
 ### Retention Insights
-Tracks how long contributors stay active
-Identifies drop-off points
-Helps improve contributor onboarding strategies
+Tracks how long contributors stay active<br>
+Identifies drop-off points <br>
+Helps improve contributor onboarding strategies <br>
+
 ### 🛠️ Tech Stack
-Backend: Python + FastAPI
-Data Processing: Pandas
-Frontend: React
-Data Source: GitHub REST API
+Backend: Python + FastAPI<br>
+Data Processing: Pandas <br>
+Frontend: React <br>
+Data Source: GitHub REST API <br>
+
 ## 📌 Use Cases
-Open-source maintainers analyzing contributor growth
-Community managers identifying retention issues
-Developers studying contribution behavior patterns
-Academic research on open-source ecosystems
+Open-source maintainers analyzing contributor growth <br>
+Community managers identifying retention issues <br>
+Developers studying contribution behavior patterns <br>
+Academic research on open-source ecosystems <br>
+
 ## ❓ FAQ
 
 Q: What is CHAOSS?
