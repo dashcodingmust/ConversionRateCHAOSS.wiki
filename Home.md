@@ -10,12 +10,12 @@ Prerequisites
 Python 3.8+
 Node.js (v16+ recommended)
 ## Git
-🔹 Backend Setup
+🔹 Backend Setup<br>
 `cd backend`<br>
 `pip install -r requirements.txt`<br>
 `uvicorn main:app --reload`<br>
 
-🔹 Frontend Setup
+🔹 Frontend Setup<br>
 `cd frontend`<br>
 `npm install`<br>
 `npm run dev`<br>
