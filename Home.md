@@ -11,20 +11,20 @@ Python 3.8+
 Node.js (v16+ recommended)
 ## Git
 🔹 Backend Setup
-`cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload`
+`cd backend`
+`pip install -r requirements.txt`
+`uvicorn main:app --reload`
 🔹 Frontend Setup
-`cd frontend
-npm install
-npm run dev`
+`cd frontend`
+`npm install`
+`npm run dev`
 ## 🚀 Features
-📊 Contributor lifecycle tracking (D0 → D1 → D2)
-🔄 Conversion and retention metrics
-📈 Interactive dashboard for visualization
-⚡ Asynchronous data processing pipeline
-🔗 Integration with GitHub REST API
-🧠 Behavioral pattern analysis of contributors
+📊 Contributor lifecycle tracking (D0 → D1 → D2) 
+🔄 Conversion and retention metrics 
+📈 Interactive dashboard for visualization 
+⚡ Asynchronous data processing pipeline 
+🔗 Integration with GitHub REST API 
+🧠 Behavioral pattern analysis of contributors 
 
 ## 🧩 System Architecture
 
@@ -36,6 +36,7 @@ Pandas processes and structures contributor timelines.
 Lifecycle transitions (D0 → D1 → D2) are computed.
 Metrics are returned as JSON.
 The React frontend visualizes the results.
+
 ## 🔄 Workflow
 User submits a repository for analysis
 Backend asynchronously collects contributor data
