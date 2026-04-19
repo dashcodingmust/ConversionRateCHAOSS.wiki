@@ -56,7 +56,7 @@ D2 (Core Contributors): More than a defined threshold of contributions <br>
 
 ## 📈 Metrics
 Conversion Rate
-Conversion Rate= D2 Contributors / D1+D2+D0 Contributors ×100
+Conversion Rate= D2 Contributors / total Contributors
 
 This metric reflects how many first-time contributors continue contributing beyond initial engagement.
 
