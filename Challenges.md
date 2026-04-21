@@ -1,48 +1,46 @@
-# Literature Survey
+# Challenges & Limitations
 
-## 📚 Related Work & Research
+## 🧱 Problems Faced During Development
 
-### 1. CHAOSS Project — Community Health Analytics in Open Source Software
-**Source:** https://chaoss.community  
-**Summary:** CHAOSS defines standardized metrics for evaluating open-source community health, including contributor activity, diversity, and retention. Their metric definitions (e.g., "New Contributors", "Contributor Absence Factor") directly inspired the D0/D1/D2 lifecycle model used in this project.  
-**Key Takeaway:** Standardized metrics enable cross-project comparison; lifecycle classification is more actionable than raw counts.
+### 1. Python Version Compatibility on Render
+**Problem:** Render defaulted to Python 3.14, but `pydantic-core` requires Rust/Cargo to compile from source on unsupported versions, causing build failures.  
+**Solution:** Pinned Python to 3.11.9 via the `PYTHON_VERSION` environment variable on Render.
 
----
+### 2. Module Import Errors on Render
+**Problem:** FastAPI couldn't find local modules (`config`, `analyzer`, etc.) because uvicorn was launched from the wrong working directory.  
+**Solution:** Used `cd` in the start command to explicitly set the working directory before launching uvicorn:
+```bash
+bash -c 'cd /opt/render/project/src/backend/src && uvicorn server:app --host 0.0.0.0 --port $PORT'
+```
 
-### 2. Coelho et al. — "Identifying Unmaintained Projects in GitHub" (2017)
-**Source:** MSR 2017  
-**Summary:** Analyzed GitHub activity signals (commit frequency, issue response time, PR merge rate) to classify projects as maintained or abandoned. Found that stale PRs and long issue response times are strong indicators of declining health.  
-**Key Takeaway:** Stale item tracking and PR merge rate are reliable proxy metrics for project health — both are implemented in ConversionRateCHAOSS.
+### 3. CORS Errors After Deployment
+**Problem:** The frontend on Vercel was blocked from calling the backend on Render due to CORS policy — the backend only allowed `localhost:3000`.  
+**Solution:** Added `ALLOWED_ORIGINS` environment variable on Render pointing to the Vercel deployment URL.
 
----
+### 4. Hardcoded API URLs
+**Problem:** All API calls in the frontend used `http://127.0.0.1:8000`, which breaks in production.  
+**Solution:** Introduced `REACT_APP_API_URL` environment variable and replaced all hardcoded URLs with `${API}/endpoint`.
 
-### 3. Steinmacher et al. — "A Systematic Literature Review on the Barriers Faced by Newcomers to Open Source Software Projects" (2015)
-**Source:** Information and Software Technology, Elsevier  
-**Summary:** Reviewed 100+ studies on barriers new contributors face: technical complexity, lack of documentation, slow review times. Found that projects with faster PR responses retain more first-time contributors.  
-**Key Takeaway:** Conversion from D0 → D1 is directly impacted by PR review velocity — motivating the avg merge time metric.
+### 5. npm Peer Dependency Conflict
+**Problem:** `react-gauge-chart` declared peer dependencies incompatible with React 19, causing `npm install` to fail on Vercel.  
+**Solution:** Used `npm install --legacy-peer-deps` as the install command.
 
----
+### 6. ESLint Treating Warnings as Errors
+**Problem:** Vercel sets `CI=true` by default, causing ESLint warnings (unused variables, missing `useEffect` dependencies) to fail the build.  
+**Solution:** Set `CI=false` as an environment variable on Vercel.
 
-### 4. Opensource.com — "How to measure open source community health"
-**Source:** https://opensource.com  
-**Summary:** Practical guide covering metrics like bus factor, contributor diversity, and issue closure rate as health indicators for open-source projects.  
-**Key Takeaway:** A composite health score (rather than individual metrics) is more useful for maintainers.
-
----
-
-### 5. GitHub — "The State of the Octoverse" (Annual Reports)
-**Source:** https://octoverse.github.com  
-**Summary:** Annual data report on GitHub activity patterns — contributor growth rates, project activity distributions, and language trends across millions of repositories.  
-**Key Takeaway:** Most repositories follow a power-law contributor distribution; a small number of contributors account for the majority of activity — reflected in the D2 "regular contributor" category.
+### 7. GitHub API Rate Limiting
+**Problem:** Without authentication, GitHub limits requests to 60/hour — not enough for analyzing active repositories.  
+**Solution:** Built multi-token support allowing users to register named GitHub tokens and switch between them in the UI.
 
 ---
 
-## 🔧 Existing Tools Comparison
+## ⚠️ Limitations of the System
 
-| Tool | Lifecycle Stages | Real-time API | Free Tier | Multi-repo Compare | Health Score |
-|------|-----------------|---------------|-----------|-------------------|--------------|
-| **ConversionRateCHAOSS** | ✅ D0/D1/D2 | ✅ | ✅ | ✅ | ✅ |
-| GitHub Insights | ❌ | ✅ | ✅ | ❌ | ❌ |
-| CHAOSS Augur | ✅ | ❌ (DB required) | ✅ | ✅ | ❌ |
-| Cauldron.io | ✅ | ✅ | Limited | ✅ | ❌ |
-| Orbit.love | ✅ | ✅ | ❌ Paid | ✅ | ❌ |
+- **Public repos only** — GitHub REST API requires OAuth for private repositories; this is not implemented
+- **No data persistence** — the in-memory cache resets every time the server restarts (Render free tier spins down after 15 minutes of inactivity)
+- **Rate limit dependency** — heavy usage across many users can exhaust GitHub API quota even with tokens
+- **Pagination limits** — some endpoints fetch up to 100 items per page; very large repos may have incomplete data
+- **No historical comparison** — metrics reflect the current snapshot; there's no way to compare health over multiple points in time
+- **Single-instance cache** — if scaled horizontally, each instance has a separate cache (not an issue on the free tier)
+- **Contributor count approximation** — GitHub's contributor API endpoint may undercount contributors for very large repositories
