@@ -8,7 +8,7 @@
  * Aditya Prasad (Roll No: 2409084) - [GitHub Link]
  * Richa Monserate (Roll No: 241088) - [GitHub Link]
  * Chris Monserate (Roll No: 2407410)
- Guide / Faculty Name: [Yogesh Jadav]
+ * Guide / Faculty Name: [Yogesh Jadav]
 
 ## 👨‍🏫 Guide / Faculty
 [Faculty Name], [Department], [Institution]
