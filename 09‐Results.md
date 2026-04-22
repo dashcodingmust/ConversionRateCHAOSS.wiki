@@ -11,37 +11,7 @@
 [Upload screenshot as: dashboard-main.png]
 ```
 
-### Contributor Funnel (D0 → D1 → D2)
-*Screenshot: Funnel chart showing contributor lifecycle distribution*
-```
-[Upload screenshot as: contributor-funnel.png]
-```
 
-### Commit Trend Chart
-*Screenshot: Weekly commit trend line chart over 90 days*
-```
-[Upload screenshot as: commit-trend.png]
-```
-
-### Stale Items Tracker
-*Screenshot: Stale PRs and issues list with days inactive*
-```
-[Upload screenshot as: stale-items.png]
-```
-
-### Compare View
-*Screenshot: Side-by-side repository comparison*
-```
-[Upload screenshot as: compare-view.png]
-```
-
-### Token Switcher
-*Screenshot: Multi-token dropdown in the header*
-```
-[Upload screenshot as: token-switcher.png]
-```
-
----
 
 ## 📊 Performance Metrics
 
