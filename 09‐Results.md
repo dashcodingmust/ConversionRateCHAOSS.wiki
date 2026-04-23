@@ -5,7 +5,7 @@
 > Upload images to your GitHub Wiki via the web interface: go to your Wiki page → Edit → drag and drop images.
 
 ### Dashboard 
-<img width="1919" height="865" alt="Screenshot 2026-04-23 221625" src="https://github.com/user-attachments/assets/5865171c-e70d-405c-be44-ee39c2bfe342" />
+<img width="1919" height="565" alt="Screenshot 2026-04-23 221625" src="https://github.com/user-attachments/assets/5865171c-e70d-405c-be44-ee39c2bfe342" />
 <img width="1919" height="845" alt="Screenshot 2026-04-23 221805" src="https://github.com/user-attachments/assets/43c81d59-9147-4036-8382-d7c0500464a3" />
 <img width="1919" height="832" alt="Screenshot 2026-04-23 221812" src="https://github.com/user-attachments/assets/fb134838-4148-402b-9b05-47537f653f8f" />
 <img width="1914" height="852" alt="Screenshot 2026-04-23 221821" src="https://github.com/user-attachments/assets/bb057408-641e-4ece-8353-414faf6f3093" />
