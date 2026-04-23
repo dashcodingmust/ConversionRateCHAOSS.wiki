@@ -2,7 +2,6 @@
 
 ## 📸 Screenshots
 
-> Upload images to your GitHub Wiki via the web interface: go to your Wiki page → Edit → drag and drop images.
 
 ### Dashboard 
 <img width="1919" height="565" alt="Screenshot 2026-04-23 221625" src="https://github.com/user-attachments/assets/5865171c-e70d-405c-be44-ee39c2bfe342" />
