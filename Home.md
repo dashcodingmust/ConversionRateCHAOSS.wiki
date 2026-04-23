@@ -3,10 +3,11 @@
 > A contributor conversion analytics system inspired by CHAOSS metrics.
 
  Team Members:
- * Aditya Prasad (Roll No: 2409084) - [GitHub Link]
- * Richa Monserate (Roll No: 241088) - [GitHub Link]
+ * Aditya Prasad (Roll No: 2409084) 
+ * Richa Monserate (Roll No: 241088) 
  * Chris Monserate (Roll No: 2407410)
  * Guide / Faculty Name: [Yogesh Jadav]
+ * Github repo link https://github.com/dashcodingmust/ConversionRateCHAOSS.git
 
 ## 👨‍🏫 Guide / Faculty
 [Faculty Name], [Department], [Institution]
